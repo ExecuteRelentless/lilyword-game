@@ -1,0 +1,48 @@
+// What every screen shares: the player's save, the scenery, the clock and a few small helpers.
+import { createScene } from './scene.js';
+import { createFx } from './fx.js';
+import { createStorage } from './storage.js';
+import { load, newest, dayNumber } from './economy.js';
+import { createKnown } from './known.js';
+import { preferences } from './native.js';
+import { setKey } from './audio.js';
+
+export const $ = (s, el = document) => el.querySelector(s);
+export const make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+export const icon = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+export const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
+const KEY = 'wordjourney.v2';
+let web = null; try { web = localStorage; } catch { /* blocked: play on without saving */ }
+const store = createStorage(web, preferences());
+const KNOWN = 'wordjourney.known';
+await store.restore(KEY, newest); await store.restore(KNOWN, (a, b) => ((b?.length ?? 0) > (a?.length ?? 0) || !a ? b : a));
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+export const app = { P: load(store.getItem(KEY)), mode: 'home' };          // mode: home or game
+export const save = () => { app.P.rev++; store.setItem(KEY, JSON.stringify(app.P)); };
+// words the player has found, counted when a level is won or left
+export const openKnown = (list) => { app.known = createKnown(list, store.getItem(KNOWN)); };
+export const learn = (words) => { if (app.known.add(words)) store.setItem(KNOWN, app.known.text()); };
+export const forgetKnown = (list) => { store.setItem(KNOWN, ''); openKnown(list); };
+export const calm = () => app.P.set.calm || reduced.matches;
+export const onMotion = (fn) => reduced.addEventListener('change', fn);
+export const wait = (ms) => new Promise((r) => setTimeout(r, calm() ? Math.min(ms, 150) : ms));
+
+// tests on this machine may choose the day: ?now=2026-12-25
+const local = globalThis.location?.hostname === '127.0.0.1', asked = local && new URLSearchParams(location.search).get('now'), shift = asked ? new Date(asked + 'T12:00') - Date.now() : 0;
+export const now = () => new Date(Date.now() + shift);
+export const today = () => dayNumber(now());
+
+export const EASE = 'cubic-bezier(.22,1,.36,1)', FLIGHT = 'cubic-bezier(.77,0,.175,1)';
+app.scene = createScene($('#scene'), { calm: calm() }); app.fx = createFx($('#ribbon'));
+
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+// the colours, the key of the word sounds and the painting all follow the place
+export function dress({ scene, hour }, opts) {
+  const s = document.documentElement.style; s.setProperty('--ink', scene.ink); s.setProperty('--accent', scene.accent); setKey(scene.root);
+  app.scene?.glow(rgb(scene.accent)); return app.scene?.show(scene, hour, opts);
+}
+
+let toastT;
+export function say(text, ms = 2800) { const e = $('#toast'); e.textContent = text; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms); }

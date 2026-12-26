@@ -1,0 +1,98 @@
+# Words never picked as a daily or Stroll answer (they stay valid guesses). Whitespace-separated, # comments.
+# Read by tools/build-words.mjs and test/words.test.mjs. Categories: offensive and slurs, sexual and bodily,
+# drugs and alcohol, violence and tragedy, illness, politics and religion flashpoints, brands and trademarks.
+# Innocent homographs stay answers on purpose: hang, fairy, queen, spade, high, joint, pot, crack, speed, fire,
+# burn, smoke, blaze, apple, strip, screw, bust, colon, stroke, acid, hash, smack, rump, buns, udder, nerd, dummy.
+# Extended after the hand read of the answer output (see the end of the file).
+
+# --- slurs and insults
+bitch bitchy bastard cunt dick dicks dickey dyke dykes fag fags faggot fatso gook gooks gypsy gyp gypped
+honky jap japs kike kikes nazi nazis negro negroes nigga nigger paki pansy queer queers retard retards
+spic spick spaz squaw tranny twat wetback wop wops chink chinks coon coons darkie darky dago dagos
+redneck hillbilly hick hicks yokel yid yids homo homos lesbo lezzie midget midgets cripple crippled idiot
+idiots imbecile moron morons dumbo freak freaks loser losers wanker tosser prick pricks slut sluts
+slutty whore whores hooker hookers harlot tramp tramps bimbo bimbos skank hussy floozy wench wenches scum
+scumbag sleaze sleazy jerk jerks dork dorks twit twits dimwit nitwit dunce cretin goon
+savage savages heathen infidel pagan pagans eskimo eskimos oriental mulatto halfwit hobo hobos bum bums
+fatty fattie obese ugly uglier stupid dumber dumb lame lamer gimp gimps psycho psychos lunatic loony nutter
+butch
+
+# --- profanity and crude
+ass asses arse arses asshole butt butts damn damned damns goddamn hell hells shit shits shitty crap crappy
+crapper piss pissed pissy fuck fucks fucked fucker bugger buggers bollocks bloody turd turds fart farts
+farted farting poop poops poopy pee peed peeing puke puked pukes vomit vomits barf barfed snot snotty
+booger boogers bogey bogeys
+
+# --- sexual and bodily
+anal anus anuses bonk bonks boob boobs booby breast breasts butt busty crotch dildo dildos erect
+erotic erotica fetish fondle groin horny hump humps humped kinky lewd lust lusty lusts nipple nipples nude
+nudes nudity nudist orgasm orgy orgies penis penile phallic porn porno pornos pubic pubes rape raped rapes
+rapist rectum scrotum semen sex sexes sexed sexy sexier sexual seduce seduced smut smutty sperm
+stripper testes testis thong thongs tits titty vagina vulva vulvas womb wombs bosom bosoms buxom
+loins genital libido virgin virgins harem harems brothel pimp pimps pimped grope groped gropes molest
+incest kinky bawdy raunch raunchy randy sultry steamy hooters pecker peckers shag shags
+shagged screwed booty butts teat teats tush tushy panty panties bra bras
+corset garter garters condom condoms enema enemas fecal feces urine urinal urinate urinals bowel bowels
+diaper diapers douche douched pussy cock cocks cocky balls ballsy nads gonad gonads ovary ovaries uterus
+cervix pelvic pelvis
+
+# --- drugs, alcohol and smoking
+bong bongs cocaine coke cokes crackhead dope dopey doped drug drugs drugged
+ecstasy heroin junkie junky meth opium opiate opioid pothead reefer stoned
+stoner weed weeds weedy toke tokes hashish lsd booze boozy boozer drunk drunks
+drunken binge binges tipsy sloshed liquor liquors vodka whisky whiskey rum rums gin gins beer beers ale
+ales lager lagers wine wines winery tequila brandy bourbon cigar cigars smoker
+cigarette nicotine tobacco snuff vape vaping opium narc narcs hooch hangover hungover
+morphine valium
+
+# --- violence, weapons and tragedy
+abuse abused abuser abuses assault attack bomb bombs bomber bombed brutal bully bullied bullies butcher
+carnage corpse corpses cull culled dead deadly death deaths die died dies dying execute exile fatal
+genocide grave graves gore gory gun guns gunman gunmen gunned homicide hostage
+kill killed killer killers kills knife knives lynch lynched maim maimed massacre murder murders murderer
+noose poison poisons rifle rifles riot riots sniper slain slay slaying slaughter stab stabs stabbed
+suicide terror terrors terrorist torture tortured victim victims war wars warfare weapon weapons wound
+wounds wounded bloodshed bullet bullets coffin coffins casket morgue funeral funerals hearse widow widows
+widower orphan orphans mourn mourner mourning grief grieve grieved tragic tragedy famine plague plagues
+cancer cancers tumor tumors tumour leprosy leper lepers ebola virus viruses aids hiv covid polio rabies
+malaria cholera coma comas autism autistic disease diseases ill illness sick sicken sickly
+injury injure injured pain pains painful agony wreck wrecked crash crashes drown drowned drowns flood
+floods arson explode exploded nuke nukes nuclear holocaust slave slaves
+slavery enslave hitler gestapo fascist fascism racist racism rapes prison prisons jail jails jailed inmate
+inmates thug thugs gang gangs gangster mafia mob mobs robber robbers robbery theft thief thieves steal
+stolen crime crimes criminal felon felons cult cults satan satanic demon demons devil devils evil hate
+hated hates hatred revenge vomit choke choked choking strangle bleed bleeds bloody blood bloods gash gashes
+scar scars
+
+# --- religion and politics flashpoints
+allah jesus christ god gods jihad islam islamic muslim muslims jewish jews hindu sikh pope popes
+abortion abort aborted
+
+# --- brands and trademarks (common ones in English word lists)
+xerox kleenex google lego legos nike adidas pepsi coke ikea tesla amazon tylenol advil prozac
+viagra botox velcro jacuzzi frisbee taser tasers lycra spandex teflon vaseline jello popsicle dumpster
+tampax kotex hoover rolex oreo oreos twinkie skype uber yahoo kodak sony nokia honda toyota
+
+# --- added after the hand read (see plans/build-log.md)
+# 5-letter hand read, 2026-11-25: insults, bodily, sexual, political
+bigot fagot sissy ninny nappy spank spunk naked nuder fetus mucus polyp ulcer uteri trump junta gayer
+# 5-letter hand read: slang spellings, odd comparatives and inflections, jargon (valid guesses, poor answers)
+dunno gonna wanna gimme lemme kinda sorta mamma multi maria genii
+abler apter barer coyer direr huger laxer liker muter rawer rifer sager slier sorer wryer sizer weest edger
+dimer halon haler octal fiche unman unsay pends feted upped awing cuing ruing aping
+# 4-letter skim (Stroll runs 0-2)
+cums suck cyst dung babe kink loin ovum geld muff pyre tomb bani weer wist calk
+# 6-letter pattern scan (not a full read)
+deader gunner insane nudest pantie raping sexing sexism sexist sicker graver
+
+# Added for this game, whose words run 3 to 7 letters (the list above was made for 4 to 6).
+ass tit tits cum fag fags gay gays god gods jew jews sex die dies died dead gun guns kkk war wars hoe hoes ho
+pee poo pus pot rum gin ale beer wine wog wogs gob dyke dykes coon coons spic spics kike kikes gook gooks
+bastard bitches bondage breasts cocaine corpse corpses erotic faggot faggots fascist genital genitals hookers
+killers killing lesbian nigger niggers orgasms penises bugger buggers buggery rapists raping rectum retard retards
+semen sexier sexiest sexism sexist sexists sexless sexual shitted shitty slavery smuts strumpet suicide vaginal
+vaginas whoring whores incest molest molests opiate opiates heroin crappy crap craps assault asshole murders murder
+hitler torture abortion abort aborts tumors tumours cancer cancers racist racists racism raped slut sluts turd turds
+non hes sic etc inc ltd vii iii viii xii xiv xvi ere ads ids
+# Found while writing the meanings: bodies, illness and cruelty
+vaginae typhus sadism sadist sadists autopsy embalm embalms inbreed inbred scummed slaving tombed tombing herpes measles spayed spaying spay spays bigotry suckled suckle suckles machete shotgun bayonet hoodlum hoodlums puberty gelding cruel sadistic carrion groan scalpel scalpels scarred lethal fatally betcha anthrax woody woodies fetuses gunfire gunshot firearm firearms musket muskets ashtray ashtrays ruffian ruffians atheism genera termly demount
