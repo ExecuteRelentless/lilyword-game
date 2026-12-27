@@ -85,8 +85,8 @@ vec3 place(sampler2D s, int i, vec2 q, float lod){
   if (uSky.x+uTopEnd[i].z > 0.) {                                          // the open sky: slow clouds, and stars between them at night
     float up = smoothstep(.0, .05, along(uTop[i], uTopEnd[i].x, uv.x)-uv.y);
     if (up > 0.) { up *= max(smoothstep(.55, .75, dot(textureLod(s, uv, 2.).rgb, vec3(.3, .59, .11))), uTopEnd[i].y);   // leaves in front of the sky are dark by day
-      float c = uSky.x > 0. ? smoothstep(.62-uSky.x*.34, .92-uSky.x*.24, fbm(vec2(uv.x*2.6-uT*.012, uv.y*6.5+uT*.003)+3.))*uSky.x : 0.;
-      col = mix(col, vec3(dot(col, vec3(.3, .59, .11)))*mix(vec3(.74, .77, .82), vec3(.9, 1., 1.15), uTopEnd[i].y), c*up*.62);
+      float c = uSky.x > 0. ? smoothstep(.62-uSky.x*.46, .92-uSky.x*.30, fbm(vec2(uv.x*2.6-uT*.012, uv.y*6.5+uT*.003)+3.))*uSky.x : 0.;
+      col = mix(col, vec3(dot(col, vec3(.3, .59, .11)))*mix(vec3(.60, .63, .69)+.22*fbm(vec2(uv.x*3.4-uT*.02, uv.y*9.)+9.), vec3(.9, 1., 1.15), uTopEnd[i].y), c*up*.88);
       if (uTopEnd[i].z > 0. && lod <= 0.) { vec2 g = uv*vec2(26., 46.), c0 = floor(g); float h = hash(c0+.7);
         float d = length(fract(g)-.5-(vec2(hash(c0+2.3), hash(c0+8.9))-.5)*.7); col += step(.72, h)*smoothstep(.055+.05*fract(h*31.), 0., d)*(.55+.45*sin(uT*(.5+h)+h*90.))*uTopEnd[i].z*up*(1.-c)*vec3(1.1, 1.05, .95)*1.5; } } }
   col += (glint*(.35+lum)+max(ring, 0.)*.5)*uSunC[i]*(lod > 0. ? .4 : 1.);

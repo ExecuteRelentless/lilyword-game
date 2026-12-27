@@ -22,11 +22,11 @@ export function home(opts) {
   if (shut(WEB, P.level)) { const done = dailyDone(P, today()); $('#play').textContent = done ? 'Solved. A new one tomorrow' : 'Play today’s puzzle'; $('#play').disabled = done; } else $('#play').disabled = false;
   const live = liveNow(), feasts = live.filter((e) => e.kind === 'holiday'), event = feasts[today() % feasts.length] ?? live[0],   // two at once take turns by the day
      line = $('#home-event'); line.hidden = !event; if (event) line.textContent = `${event.name}, ${left(event)}`;
-  const real = outside(), hour = real?.hour ?? spot.hour; $('#home-place').textContent = [spot.scene.name, event?.scene && real?.words ? '' : hour.name.toLowerCase(), real?.words].filter(Boolean).join(', ');
+  const real = outside(), hour = real?.hour ?? spot.hour; $('#home-place').textContent = [spot.scene.name, hour.name.toLowerCase(), real?.words].filter(Boolean).join(', ');
   $('#ask-sky').hidden = !FORECAST || P.level < 5 || P.set.sky || P.told.includes('sky');   // asked once, after the first 5 levels
   const gift = claimGift(P, today()), note = $('#home-gift'); note.hidden = !gift; if (gift) { save(); note.textContent = `${gift.ink} ink came in with the tide${gift.birds ? ', and 1 Birds' : ''}`; }
   $('#home').hidden = false; void $('#home').offsetWidth; $('#home').classList.remove('off'); $('#game').classList.add('off'); setTimeout(() => { if (app.mode === 'home') $('#game').hidden = true; }, 340);
-  app.scene?.reveal(false); return event?.scene ? dress({ scene: event.scene, hour: HOLIDAY_HOUR }, { ...opts, sky: 1 }) : dress({ ...spot, hour }, { ...opts, sky: 1 });   // a holiday paints the first screen while it lasts, at its own hour
+  app.scene?.reveal(false); return event?.scene && !real ? dress({ scene: event.scene, hour: HOLIDAY_HOUR }, opts) : dress({ ...spot, hour }, { ...opts, sky: 1 });   // a holiday paints the first screen while it lasts, unless the player asked for their own sky
 }
 setHome(home); setRoomHome(home);
 if (WEB) { for (const id of ['#open-events', '#open-album']) $(id).hidden = true; for (const at of ['#home-main', '#win']) $(at).append(make(fullGame())); }

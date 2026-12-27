@@ -40,8 +40,8 @@ export const due = (kept, ms) => !kept || (ms >= kept.at + HOUR && ms >= kept.un
 export const NONE = { grade: [1, 1, 1, 1], sun: 1, glint: 1, sway: 1, cloud: 0, fog: 0, wet: 0, rain: 0, snow: 0, storm: 0 };
 export function look(s, { strength = 1, calm = false } = {}) {
   if (!s || !strength) return NONE;
-  const k = strength, [cloud, rain, snow, fog, wind, storm] = ['cloud', 'rain', 'snow', 'fog', 'wind', 'storm'].map((n) => clamp(s[n]) * k), grey = Math.max(cloud, rain, snow, fog), dark = Math.min(.12, grey * .06 + rain * .04 + storm * .03);
-  return { grade: [1 - dark, 1 - dark * .85, 1 - dark * .5, 1 - grey * .24], sun: 1 - grey * .85, glint: 1 - grey * .6, sway: calm ? 1 : 1 + wind * 1.2, cloud, fog, wet: calm ? 0 : rain, rain: calm ? 0 : rain, snow: calm ? 0 : snow, storm: calm ? 0 : storm };
+  const k = strength, [cloud, rain, snow, fog, wind, storm] = ['cloud', 'rain', 'snow', 'fog', 'wind', 'storm'].map((n) => clamp(s[n]) * k), grey = Math.max(cloud, rain, snow, fog), dark = Math.min(.12, grey * .10 + rain * .04 + storm * .03);
+  return { grade: [1 - dark, 1 - dark * .85, 1 - dark * .5, 1 - grey * .36], sun: 1 - grey * .85, glint: 1 - grey * .6, sway: calm ? 1 : 1 + wind * 1.2, cloud, fog, wet: calm ? 0 : rain, rain: calm ? 0 : rain, snow: calm ? 0 : snow, storm: calm ? 0 : storm };
 }
 
 // far light inside the clouds: 1.6 s up, 4.4 s down, once in 48 s or more. Never a flash

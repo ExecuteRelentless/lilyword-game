@@ -55,8 +55,8 @@ export async function followSky(on) {
   app.P.set.sky = on; if (!app.P.told.includes('sky')) app.P.told.push('sky'); save(); if (!on) return weather.forget();
   if (FORECAST && !FAKE && !await weather.refresh() && app.P.set.sky) say('The sky follows your clock. Weather needs your location and the internet', 4200);
 }
-// sky = how much of the weather shows: all of it on the first screen, less behind a board, none in a room
-export function dress({ scene, hour }, { sky = .6, ...opts } = {}) {
+// sky = how much of the weather shows: all of it on the first screen, a little less behind a board, none in a room
+export function dress({ scene, hour }, { sky = .85, ...opts } = {}) {
   app.scene?.sky(look(outside()?.sample, { strength: sky, calm: calm() }), opts.instant ? 0 : 4000);
   const s = document.documentElement.style; s.setProperty('--ink', scene.ink); s.setProperty('--accent', scene.accent); setKey(scene.root);
   app.scene?.glow(rgb(scene.accent)); return app.scene?.show(scene, hour, opts);
