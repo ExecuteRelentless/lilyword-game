@@ -1,4 +1,5 @@
-// Boards that follow the player. Good play brings harder boards slowly, a struggle brings an easier one at once.
+// Boards that follow the player. A step is 1 word more or fewer on the same letters, so nothing ever turns simple: 2 quick
+// boards bring a step up (ordinary ones between them do not matter), a struggle a step down, and below 0 every board without a struggle leads back up.
 // Steps run from -2 (easiest) to 2. Only the journey and Open water move; a daily or a race is the same for everyone.
 const SIDE = 2, AWAY = 45000, UP_AFTER = 2;
 // seconds a word may take: under the first is quick, over the second is a struggle; more letters take longer
@@ -15,8 +16,8 @@ export function aid(p) { p.pace.tools++; }
 export function settle(p, { words, letters }) {
   const s = p.pace, each = s.ms / 1000 / words, was = s.step;
   if (s.tools > 1 || each > slow(letters)) { s.step = Math.max(-SIDE, s.step - 1); s.hot = 0; }
+  else if (s.step < 0) { s.step++; s.hot = 0; }
   else if (!s.tools && each < quick(letters)) { if (++s.hot >= UP_AFTER) { s.step = Math.min(SIDE, s.step + 1); s.hot = 0; } }
-  else s.hot = 0;
   return s.step - was;
 }
 

@@ -26,7 +26,7 @@ export function home(opts) {
   app.scene?.reveal(false); return dress(event?.scene ? { scene: event.scene, hour: HOLIDAY_HOUR } : spot, opts);   // a holiday paints the first screen while it lasts
 }
 setHome(home); setRoomHome(home);
-if (WEB) { for (const id of ['#open-events', '#open-friends', '#open-album']) $(id).hidden = true; for (const at of ['#home-main', '#win']) $(at).append(make(fullGame())); }
+if (WEB) { for (const id of ['#open-events', '#open-album']) $(id).hidden = true; for (const at of ['#home-main', '#win']) $(at).append(make(fullGame())); }
 const tap = (id, fn) => { $(id).onclick = () => { wake(); sfx.tap(); fn(); }; };
 tap('#back', () => mayLeave() && home());
 tap('#play', () => begin(ahead(), { fromHome: true }));

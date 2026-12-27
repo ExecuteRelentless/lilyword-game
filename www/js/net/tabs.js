@@ -1,5 +1,6 @@
 // Rooms between two tabs of one browser, for the end-to-end tests on this machine. Same shape as every transport.
-export function open(code, id = Math.random().toString(36).slice(2, 10)) {
+export function open(code, { low = false } = {}) {
+  const id = (low ? '00' : 'a') + Math.random().toString(36).slice(2, 10);
   const ch = new BroadcastChannel('room-' + code), on = new Map(), here = new Set(), tell = (type, data, from) => { for (const fn of on.get(type) ?? []) fn(data, from); };
   ch.onmessage = ({ data: [type, data, from, to] }) => {
     if (to && to !== id) return; if (type === '+bye') { if (here.delete(from)) tell('peers'); return; }

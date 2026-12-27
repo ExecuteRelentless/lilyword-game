@@ -16,6 +16,14 @@ test('one hard fight brings an easier board at once: slow, or leaning on tools',
   const helped = fresh(); play(helped, 'j10', { tools: 3 }); assert.equal(lane(helped, 'j11', null), -1);
 });
 test('an ordinary board, or a single tool, changes nothing', () => { const p = fresh(); play(p, 'j10', { secs: 18 }); play(p, 'j11', { tools: 1 }); assert.equal(lane(p, 'j12', null), 0); });
+test('after a struggle the next board without one goes back up, so nobody is left on easy boards', () => {
+  const p = fresh(); play(p, 'j10', { secs: 40 }); play(p, 'j11', { secs: 40 }); assert.equal(lane(p, 'j12', null), -2);
+  play(p, 'j12', { secs: 18 }); assert.equal(lane(p, 'j13', null), -1); play(p, 'j13', { secs: 18, tools: 1 }); assert.equal(lane(p, 'j14', null), 0); play(p, 'j14', { secs: 18 }); assert.equal(lane(p, 'j15', null), 0, 'and no further without quick play');
+});
+test('an ordinary board between 2 quick ones does not cost the first, a struggle does', () => {
+  const p = fresh(); play(p, 'j10'); play(p, 'j11', { secs: 18 }); play(p, 'j12'); assert.equal(lane(p, 'j13', null), 1);
+  const q = fresh(); play(q, 'j10'); play(q, 'j11', { secs: 40 }); play(q, 'j12', { secs: 18 }); play(q, 'j13'); assert.equal(lane(q, 'j14', null), 0);
+});
 test('it never goes past 2 steps either way', () => {
   const p = fresh(); for (let i = 0; i < 20; i++) play(p, 'j' + (i + 10)); assert.equal(lane(p, 'j99', null), 2); for (let i = 0; i < 20; i++) play(p, 'k' + i, { tools: 4 }); assert.equal(lane(p, 'j100', null), -2);
 });

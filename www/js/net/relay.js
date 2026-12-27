@@ -7,8 +7,10 @@ const KIND = 21077, APP = 'room/2|';                                      // an 
 const RELAYS = ['bucket.coracle.social', 'nostr.overmind.lol', 'nos.lol', 'fanfares.nostr1.com', 'relay.snort.social', 'relay.primal.net'].map((h) => 'wss://' + h);
 const b64 = (u8) => btoa(String.fromCharCode(...u8)), un64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-export const createOpen = ({ Socket, urls = RELAYS, beat = 8000, gone = 26000, retry = 1500, wait = 10000 }) => async (code) => {
-  const topic = hex(sha256(utf(APP + 'topic|' + code))).slice(0, 32), key = await crypto.subtle.importKey('raw', sha256(utf(APP + 'key|' + code)), 'AES-GCM', false, ['encrypt', 'decrypt']), secret = schnorr.utils.randomSecretKey(), pubkey = hex(schnorr.getPublicKey(secret)), self = pubkey.slice(0, 16);
+export const createOpen = ({ Socket, urls = RELAYS, beat = 8000, gone = 26000, retry = 1500, wait = 10000 }) => async (code, { low = false } = {}) => {
+  const topic = hex(sha256(utf(APP + 'topic|' + code))).slice(0, 32), key = await crypto.subtle.importKey('raw', sha256(utf(APP + 'key|' + code)), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  let secret, pubkey, tries = 0; do { secret = schnorr.utils.randomSecretKey(); pubkey = hex(schnorr.getPublicKey(secret)); } while (low && !pubkey.startsWith('00') && ++tries < 1500);   // the lowest id is the host
+  const self = pubkey.slice(0, 16);
   const on = new Map(), socks = new Map(), here = new Map(), latest = new Map(), had = new Set(); let seq = 0, queue = Promise.resolve(), closed = false, muted = false, tick = Date.now(), ready;
   const tell = (type, data, from) => { for (const fn of on.get(type) ?? []) fn(data, from); };
   const inTurn = (fn) => { queue = queue.then(fn).catch(() => {}); };           // sealing takes a moment: everything leaves and arrives in order
@@ -43,4 +45,4 @@ export const createOpen = ({ Socket, urls = RELAYS, beat = 8000, gone = 26000, r
   setTimeout(() => tell('peers'));
   return { self, peers: () => [...here.keys()], send, on: (type, fn) => { on.set(type, [...(on.get(type) ?? []), fn]); }, close, mute: () => { muted = true; } };
 };
-export const open = (code) => createOpen({ Socket: WebSocket })(code);
+export const open = (code, how) => createOpen({ Socket: WebSocket })(code, how);

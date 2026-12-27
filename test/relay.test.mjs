@@ -44,3 +44,6 @@ test("messages are sealed with the phone's own AES, not with a cipher the app br
   const raw = Buffer.from(w.seen[0].content, 'base64'), text = Buffer.from(await webcrypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.subarray(0, 12) }, key, raw.subarray(12))).toString(); assert.equal(JSON.parse(text).length, 4);
   assert.doesNotMatch(readFileSync(new URL('../tools/noble.js', import.meta.url), 'utf8'), /cipher/);
 });
+test('a browser asks for a low id, so it is the host and can pick a board it has', async () => {
+  const w = world(), a = await w.open('KLMN', { low: true }), b = await w.open('KLMN'), ids = [a.self, b.self]; a.close(); b.close(); assert.match(ids[0], /^00/); assert.equal(ids[1].length, 16);
+});

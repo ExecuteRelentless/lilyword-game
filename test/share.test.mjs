@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { shareCard, shareLink } from '../www/js/share.js';
+import { shareCard, shareLink, roomLink, roomCode } from '../www/js/share.js';
 const level = { letters: 'NWO', words: [['NOW', 0, 0, 0], ['WON', 2, 0, 1]] }, day = Math.round(Date.UTC(2026, 11, 23) / 864e5);
 test('the card tells the day, the streak and how it went, and never shows a letter of the puzzle', () => {
   const c = shareCard({ level, day, streak: 7, tools: 0, bonus: 3, name: 'Lilyword' });
@@ -14,4 +14,8 @@ test('help, a single bonus word and a first day read well', () => {
 test('a link is added once the game has a store page', () => assert.match(shareCard({ level, day, streak: 1, tools: 0, bonus: 0, name: 'X', link: 'https://games.aretebase.com/lilyword/' }).text, / https:\/\/games\.aretebase\.com\/lilyword\/$/));
 test('a result shared from the browser opens the game itself, and one from the apps opens its page', () => {
   assert.equal(shareLink('https://x.test/lily/', { free: 20 }), 'https://x.test/lily/play/'); assert.equal(shareLink('https://x.test/lily/', null), 'https://x.test/lily/');
+});
+test('an invite opens the browser game in the room, and nothing else in the address does', () => {
+  assert.equal(roomLink('https://x.test/lily/', 'KLMN'), 'https://x.test/lily/play/#room-KLMN'); assert.equal(roomCode('#room-klmn'), 'KLMN');
+  for (const bad of ['', '#', '#room-', '#room-KLM', '#room-KLMNP', '#room-KAMN', '#today', undefined]) assert.equal(roomCode(bad), null, bad);
 });

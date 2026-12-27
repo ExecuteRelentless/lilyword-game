@@ -4,7 +4,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { OWN, IRREGULAR, NONE } from './defs-own.mjs';
 const DICT = new URL('../node_modules/wordnet-db/dict/', import.meta.url), DATA = new URL('../www/data/', import.meta.url), read = (f) => readFileSync(new URL(f, DICT), 'utf8').split('\n');
 const json = (f) => JSON.parse(readFileSync(new URL(f, DATA), 'utf8'));
-const words = [...new Set([...[0, 1, 2, 3].flatMap((v) => json(`v${v}.json`)), ...json('daily.json'), ...Object.values(json('holiday.json')).flat()].flatMap((l) => l.words.map((w) => w[0])).concat(json('open.json').flatMap((s) => s.toUpperCase().split(' '))))].sort();
+// the words that have a meaning already keep it: build-journey.mjs picks its words from them
+const words = [...new Set([...[0, 1, 2, 3].flatMap((v) => json(`v${v}.json`)), ...json('daily.json'), ...Object.values(json('holiday.json')).flat()].flatMap((l) => l.words.map((w) => w[0])).concat(json('open.json').flatMap((s) => s.toUpperCase().split(' '))).concat(Object.keys(json('defs.json'))))].sort();
 
 export const blocked = new Set(readFileSync(new URL('blocklist.txt', import.meta.url), 'utf8').split('\n').flatMap((l) => l.replace(/#.*/, '').split(/\s+/)).filter(Boolean));
 const AWKWARD = /\b(sex\w*|genital\w*|copulat\w*|coit\w*|prostitut\w*|vagina\w*|penis|penile|scrot\w*|testic\w*|semen|vulva|breasts?|nipples?|anus|anal|rectum|buttocks|feces|fecal|faeces|excrement|urin\w*|defecat\w*|narcotic\w*|heroin|cocaine|marijuana|cannabis|slave\w*|negro\w*|suicid\w*|murder\w*|erotic\w*|nud\w*|naked|lust\w*|offensive|vulgar|obscene|slang|disparaging|ethnic slur|intercourse|homosexual\w*|lesbian\w*|drug|drugs|drunk\w*|intoxicat\w*|raped?|incest\w*|menstru\w*|abortion|castrat\w*)\b/i;

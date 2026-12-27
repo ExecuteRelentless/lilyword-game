@@ -1,6 +1,6 @@
 // A room of 2 to 4 friends, over any transport. No server and no judge: every phone keeps the same few facts, each message
 // is a full picture of what its sender knows, and pictures merge the same way in any order, so a dropped link heals itself.
-//   hi  { v, name, piece, mode, busy, round, by, last, ids }   who I am, which round I am in, the latest I know of, who is here
+//   hi  { v, name, piece, web, mode, busy, round, by, last, ids }   who I am, if I play in the browser, which round I am in, the latest I know of, who is here
 //   go  { round, by, mode, level, at }              the board, and how long the round has run
 //   me  { round, by, words, cells, ms }             what I know of the round
 import { cellsOf } from './game.js';
@@ -21,9 +21,9 @@ export function okLevel(l, isWord) {
   });
 }
 
-export function createRoom(link, { now, isWord, me, v = V }) {
+export function createRoom(link, { now, isWord, me, v = V, allow = () => true }) {      // allow: the boards this player has
   const self = link.self, people = new Map([[self, { v, ...me, busy: false }]]), away = new Map(), hidden = new Set(), subs = [], heardAt = new Map();
-  let phase = 'lobby', mode = 'race', R = null, reacted = -1e9, last = 0;                 // last: the latest round anyone here has heard of
+  let phase = 'lobby', mode = 'race', R = null, reacted = -1e9, last = 0, refused = '', settled = false;                 // last: the latest round anyone here has heard of
   // R, the round: { round, by, mode, level, t0, tools, words: Map word -> finder, cells: Map square -> who opened it, others: Map id -> { n, ms } }
   const tell = (kind, d) => { for (const fn of subs) fn(kind, d); };
   const here = () => [self, ...link.peers().filter((p) => people.has(p))].sort(), host = () => here()[0];
@@ -43,9 +43,10 @@ export function createRoom(link, { now, isWord, me, v = V }) {
       return [...ids].sort().map((id) => {
         const p = people.get(id) ?? away.get(id), left = !people.has(id), o = R?.others.get(id);
         const n = !R ? 0 : R.mode === 'together' ? [...R.words.values()].filter((by) => by === id).length : id === self ? count() : o?.n ?? 0;
-        return { id, name: p.name, piece: p.piece, old: p.v !== v, busy: id === self ? phase === 'play' : p.busy, left, n, ms: id === self ? R?.ms ?? null : o?.ms ?? null };
+        return { id, name: p.name, piece: p.piece, web: !!p.web, old: p.v !== v, busy: id === self ? phase === 'play' : p.busy, left, n, ms: id === self ? R?.ms ?? null : o?.ms ?? null };
       });
     },
+    get free() { return state.players.some((p) => p.web && !p.left); },      // a browser player is here: only free boards
     // finished first, by time; then the ones still playing; then the ones who left
     get ranks() { return state.players.sort((a, b) => (a.ms === null) - (b.ms === null) || a.ms - b.ms || a.left - b.left || b.n - a.n || (a.id < b.id ? -1 : 1)); },
     get blocked() { const p = state.players.filter((x) => !x.left); return p.some((x) => x.old) ? 'version' : p.length < 2 ? 'alone' : p.some((x) => x.busy) ? 'busy' : null; },
@@ -64,14 +65,16 @@ export function createRoom(link, { now, isWord, me, v = V }) {
       const known = people.has(from);
       if (Array.isArray(d.ids) && d.ids.length >= SEATS && !d.ids.includes(self) && !R) { phase = 'full'; link.close(); return tell('change'); }                 // they are 4 already
       if (!known && here().length >= SEATS) return hi(from);
-      people.set(from, { v: whole(d.v, 1e6) ? d.v : 0, name: whole(d.name, NAMES.length - 1) ? d.name : 0, piece: isPiece(d.piece) ? d.piece : '', busy: d.busy === true }); away.delete(from);
+      people.set(from, { v: whole(d.v, 1e6) ? d.v : 0, name: whole(d.name, NAMES.length - 1) ? d.name : 0, piece: isPiece(d.piece) ? d.piece : '', web: d.web === true, busy: d.busy === true }); away.delete(from);
       if (whole(d.last, 1e5)) last = Math.max(last, d.last);
-      if (!known) hi(from); if (from === host() && (d.mode === 'race' || d.mode === 'together')) mode = d.mode;
+      if (!known) hi(from);
+      if (d.mode === 'race' || d.mode === 'together') { const news = !settled && d.mode !== mode; if (from === host() || !settled) mode = d.mode; settled = true; if (news && host() === self) hi(); }   // a newcomer takes over what the room had chosen, and as the host says it on
       if (R && d.v === v) { const their = { round: whole(d.round, 1e6) ? d.round : 0, by: String(d.by) }; if (phase === 'play' && beats(R, their)) go(from); if (!known || beats(R, their)) mine(from); }
       tell('change');
     },
     go(d, from) {
       if (people.get(from)?.v !== v || !whole(d.round, 1e6) || !d.round || typeof d.by !== 'string' || !['race', 'together'].includes(d.mode) || !(d.at >= 0 && d.at < 864e5) || !okLevel(d.level, isWord)) return;
+      if (!allow(d.level)) { last = Math.max(last, d.round); const key = d.round + d.by; if (key !== refused) { refused = key; tell('shut'); } return; }
       if (!R || beats(d, R)) begin(d);
     },
     me(d, from) {
@@ -92,7 +95,7 @@ export function createRoom(link, { now, isWord, me, v = V }) {
   });
   return {
     state, on: (fn) => { subs.push(fn); },
-    setMode(m) { if (host() !== self) return; mode = m; hi(); tell('change'); },
+    setMode(m) { if (host() !== self) return; mode = m; settled = true; hi(); tell('change'); },
     start(level) { if (host() !== self || state.blocked || phase === 'full') return false; begin({ round: Math.max(last, R?.round ?? 0) + 1, by: self, mode, level, at: 0 }); go(); return true; },
     found(w) { if (phase !== 'play' || !R.at.has(w) || R.words.has(w)) return; R.words.set(w, self); mine(); check(); tell('change'); },
     tool(cells) { if (phase !== 'play') return; R.tools++; for (const c of cells) if (!opened().has(c)) R.cells.set(c, self); mine(); check(); tell('change'); },

@@ -9,6 +9,9 @@ import { topSheet, closeSheet } from './ui/sheet.js';
 import { applySettings, setReset } from './ui/sheets.js';
 import { dropSwipe, mayLeave } from './ui/play.js';
 import { home } from './ui/home.js';
+import { WEB } from './edition.js';
+import { roomCode } from './share.js';
+import { joinRoom } from './ui/friends.js';
 
 app.levels = createLevels((f) => fetch('data/' + f).then((r) => r.json()));
 app.defs = createDefs(() => fetch('data/defs.json').then((r) => r.json()));
@@ -23,3 +26,5 @@ addEventListener('deviceorientation', (e) => { if (e.gamma != null) app.scene?.t
 
 dropOld(app.P, now()); applySettings(); await home({ instant: true });
 $('#scene').classList.add('on'); document.body.dataset.ready = '1';
+const invited = () => { const code = WEB && roomCode(location.hash); if (!code) return; history.replaceState(null, '', location.pathname + location.search); joinRoom(code); };
+invited(); addEventListener('hashchange', invited);

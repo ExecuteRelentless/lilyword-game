@@ -4,7 +4,7 @@ A calm crossword you fill by swiping letters. No ads, no account, no tracking.
 
 If you love Wordscapes but not the ads, play this instead.
 
-**[Play it free in your browser](https://games.aretebase.com/lilyword/play/)**. You get the first 20 levels and a new puzzle every day. The full game has 2,400 levels in 12 places, friend rooms for up to 4 players and seasonal events. It costs $2.99 once on [Google Play](https://play.google.com/store/apps/details?id=com.aretebase.wordjourney) and is on its way to the App Store. [More about it](https://games.aretebase.com/lilyword/).
+**[Play it free in your browser](https://games.aretebase.com/lilyword/play/)**. You get the first 20 levels, a new puzzle every day and rooms for up to 4 friends on those levels. The full game has 2,400 levels in 12 places and seasonal events, and its rooms play every kind of board. It costs $2.99 once on [Google Play](https://play.google.com/store/apps/details?id=com.aretebase.wordjourney) and is on its way to the App Store. [More about it](https://games.aretebase.com/lilyword/).
 
 ![A Lilyword board on a mountain lake](docs/board.webp)
 
@@ -34,11 +34,11 @@ npm test          # Node 22 or newer, no packages needed
 
 ## Make your own levels
 
-`tools/build-levels.mjs` makes 2,400 boards from the [SCOWL](http://wordlist.aspell.net/) word lists. Download SCOWL, then run:
+`tools/build-journey.mjs` makes 2,400 levels, each with 2 easier and 2 harder boards, from the [SCOWL](http://wordlist.aspell.net/) word lists. Download SCOWL, then run:
 
 ```
 node tools/build-levels.mjs path/to/scowl/final
-node tools/build-lanes.mjs path/to/scowl/final
+node tools/build-journey.mjs path/to/scowl/final
 ```
 
 This copy is the browser version, so it stops after level 20. To open the rest of your own levels, take `data-edition="web"` out of `www/index.html`.

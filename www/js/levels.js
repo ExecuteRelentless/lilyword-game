@@ -18,7 +18,7 @@ export function createLevels(read) {
     journey: async ({ i, lane = 0 }) => (await get(`v${Math.floor(i / PER_VOYAGE)}${LANE[lane]}.json`))[i % PER_VOYAGE],
     daily: async ({ day }) => { const d = await get('daily.json'); return d[day % d.length]; },
     holiday: async ({ id, i }) => (await get('holiday.json'))[id][i],
-    open: ({ n, lane = 0 }) => made(n, 8 + (n % 3) + lane * 2),
+    open: ({ n, lane = 0 }) => made(n, 8 + (n % 3) + lane),
     run: ({ day, step }) => made(day * 5 + step + 331, 6 + step),            // the Night run climbs from 6 words to 10
     room: async ({ level }) => level,
   };

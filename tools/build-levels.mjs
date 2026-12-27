@@ -1,4 +1,4 @@
-// Builds www/data: v0-v3.json (the 4 voyages, 600 levels each), daily.json (366), holiday.json (12 x 12), open.json (the
+// Builds www/data: daily.json (366), holiday.json (12 x 12), open.json (the
 // letter sets that Open water, the Night run and rooms arrange while playing) and words.txt (the bonus-word dictionary).
 // From SCOWL v1. Deterministic. No letter set is used twice. node tools/build-levels.mjs [path to scowl-2020.12.07/final]
 // A word is [WORD, x, y, down]. Grid words are common (SCOWL 10-20, or up to 35 for 5+ letters later on).
@@ -40,7 +40,8 @@ function make(n, target, hard) {
 }
 const save = (f, data) => writeFileSync(new URL(f, OUT), JSON.stringify(data));
 
-// the first two are chosen by hand: they teach the swipe
+// a first draft of the journey, never saved: it settles which letters the daily puzzles and Open water get, so they come
+// out as they always did. The real journey is build-journey.mjs, run after this one
 const journey = [
   { letters: 'NWO', words: [['NOW', 0, 0, 0], ['WON', 2, 0, 1]] },
   { letters: 'ETA', words: [['TEA', 0, 0, 0], ['EAT', 1, 0, 1]] },
@@ -71,7 +72,6 @@ for (let i = 600; i < 2400; i++) { const wave = (i % 10) / 9; journey.push(make(
 const open = [];
 for (const base of shuffle(bases[1].filter((w) => w.length >= 6 && !used.has(key(w))))) { if (open.length === 1000) break; const sub = inside(base); if (used.has(key(base)) || sub.length < 9 || !arrange(base, sub, 8, rnd)) continue; used.add(key(base)); open.push([base, ...sub].join(' ')); }
 if (open.length < 700) throw new Error(`only ${open.length} open sets`);
-for (let v = 0; v < 4; v++) save(`v${v}.json`, journey.slice(v * 600, v * 600 + 600));
 save('daily.json', daily); save('holiday.json', holiday); save('open.json', open);
 console.log('dictionary', size.size, 'words; levels', journey.length, 'daily', daily.length, 'open', open.length, 'letter sets', used.size);
 for (const i of [0, 2, 20, 150, 400, 599, 1500, 2399]) console.log(i + 1, journey[i].letters, journey[i].words.map((w) => w[0]).join(' '));

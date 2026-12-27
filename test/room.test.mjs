@@ -92,3 +92,31 @@ test('a late joiner gets the board even when the others say hello first', () => 
   const g = table(['b', 'c']), { b } = g.rooms; b.setMode('race'); b.start(LEVEL); g.net.flush(); const raw = g.net.open('KLMN', 'z'), boards = []; raw.on('go', (d) => boards.push(d.round)); g.net.flush();
   raw.send('hi', { v: V, name: 1, piece: '', round: 0, by: '', last: 1, ids: ['b', 'c'] }); g.net.flush(); assert.ok(boards.length > 0); assert.equal(boards[0], 1);
 });
+
+// a player in the browser has only the free boards. The app of 1.0.0 knows nothing of it, so version 1 has to stay
+const FREE = { letters: 'NWO', words: [['NOW', 0, 0, 0], ['WON', 2, 0, 1]] }, mixed = (ids, web) => {
+  const net = createFake(), rooms = {}, told = []; const join = (id) => { const w = web.includes(id); rooms[id] = createRoom(net.open('KLMN', id), { now: () => 0, isWord: () => true, me: { name: 1, piece: '', ...(w && { web: true }) }, ...(w && { allow: (l) => l.letters === 'NWO' }) }); rooms[id].on((k) => k === 'shut' && told.push(id)); };
+  ids.forEach(join); net.flush(); return { net, rooms, told, join };
+};
+test('everyone in the room knows who plays in the browser, on the wire of version 1', () => {
+  const { rooms: { a, b } } = mixed(['a', 'b'], ['b']); assert.equal(V, 1); for (const r of [a, b]) { assert.deepEqual(r.state.players.map((p) => p.web), [false, true]); assert.equal(r.state.free, true); }
+  assert.equal(mixed(['a', 'b'], []).rooms.a.state.free, false);
+});
+test('the browser plays a free board, and sits out one from the full game after saying so once', () => {
+  const g = mixed(['a', 'b', 'c'], ['b']), { net, rooms: { a, b, c } } = g; a.setMode('race'); a.start(LEVEL); net.flush();
+  assert.equal(b.state.phase, 'lobby'); assert.equal(c.state.phase, 'play'); b.setMode('race'); c.found('CAT'); net.flush(); a.setMode('race'); net.flush(); assert.deepEqual(g.told, ['b']);
+  for (const w of ['CAT', 'CAR', 'TAR', 'RAT']) { a.found(w); c.found(w); } net.flush(); a.back(); c.back(); net.flush(); assert.equal(a.start(FREE), true); net.flush(); assert.equal(b.state.phase, 'play'); assert.deepEqual(b.state.level, FREE);
+});
+test('a browser that sat out can start the next round, and everyone follows', () => {
+  const { net, rooms: { a, b, c } } = mixed(['a', 'b', 'c'], ['b']); a.start(LEVEL); net.flush(); for (const w of ['CAT', 'CAR', 'TAR', 'RAT']) { a.found(w); c.found(w); } net.flush();
+  a.leave(); net.flush(); c.back(); net.flush(); assert.equal(b.state.host, 'b'); assert.equal(b.start(FREE), true); net.flush(); assert.equal(c.state.phase, 'play'); assert.deepEqual(c.state.level, FREE);
+});
+test('a browser that comes in the middle of a full board waits for the next one', () => {
+  const g = mixed(['a', 'b'], []); g.rooms.a.start(LEVEL); g.net.flush();
+  const late = createRoom(g.net.open('KLMN', 'd'), { now: () => 0, isWord: () => true, me: { name: 2, piece: '', web: true }, allow: (l) => l.letters === 'NWO' }); g.net.flush(); assert.equal(late.state.phase, 'lobby'); assert.equal(late.state.blocked, 'busy'); assert.equal(g.rooms.a.state.free, true);
+});
+test('a newcomer with the lowest id becomes the host and keeps the way of playing the room had chosen', () => {
+  const g = table(['b', 'c']); g.rooms.b.setMode('together'); g.net.flush(); const a = g.join('a'); g.net.flush(); for (const r of [a, g.rooms.b, g.rooms.c]) { assert.equal(r.state.host, 'a'); assert.equal(r.state.mode, 'together'); }
+  a.setMode('race'); g.net.flush(); for (const r of [a, g.rooms.b, g.rooms.c]) assert.equal(r.state.mode, 'race');
+  const alone = table(['a']); alone.rooms.a.setMode('together'); alone.join('b'); alone.net.flush(); assert.equal(alone.rooms.a.state.mode, 'together');
+});

@@ -66,7 +66,7 @@ test('progress survives a save and reload', () => {
 });
 test('a board saved under an older or damaged level never blocks this one', () => {
   const g = game({ found: ['OLD', 'GONE'], bonus: 5, open: ['9,9', '0,0'] });
-  assert.equal(g.done, false); assert.equal(g.found.size, 0); assert.deepEqual([...g.open], ['0,0']);
+  assert.equal(g.done, false); assert.equal(g.found.size, 0); assert.equal(g.open.size, 0);
   g.guess('CAT'); assert.equal(g.guess('CAR').done, true);
   assert.equal(game({ found: 5 }).done, false);
 });
@@ -101,4 +101,10 @@ test('a gift letter opens 1 square, never finishes the board and does not count 
 });
 test('a gift letter prefers the start of a word that has nothing open yet', () => {
   const l = { letters: 'NWO', words: [['NOW', 0, 0, 0], ['WON', 2, 0, 1]] }, g = createGame(l, () => false); assert.ok(['0,0', '2,0'].includes(g.gift().cells[0]));
+});
+test('a half-finished save from another board starts this one clean, and gives no squares away', () => {
+  const level = { letters: 'NWO', words: [['NOW', 0, 0, 0], ['WON', 2, 0, 1]] };
+  const g = createGame(level, () => true, { found: ['HAT'], open: ['0,0', '1,0'], bonus: ['OWN'], hints: 2, helped: true }); assert.equal(g.open.size, 0); assert.equal(g.found.size, 0); assert.equal(g.bonus.size, 0); assert.equal(g.hints, 0);
+  assert.equal(createGame(level, () => true, { found: [], open: ['0,0', '7,7'] }).open.size, 0, 'a square this board does not have');
+  assert.equal(createGame(level, () => true, { found: ['NOW'], open: ['0,0'] }).found.size, 1, 'its own save is kept');
 });

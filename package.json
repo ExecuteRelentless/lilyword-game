@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "serve": "python3 -m http.server 8813 -d www",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test --test-force-exit test/*.test.mjs",
     "vendor": "esbuild tools/noble.js --bundle --format=esm --minify --outfile=www/js/vendor/noble.min.js && cp node_modules/@noble/curves/LICENSE www/js/vendor/NOBLE-LICENSE.txt"
   },
   "devDependencies": {

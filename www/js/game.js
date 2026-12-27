@@ -8,6 +8,8 @@ export const markCells = (level, seed, n) => shuffled([...new Set(level.words.fl
 export function createGame(level, isWord, saved = {}, { rnd = Math.random, marks = [] } = {}) {
   const spots = new Map(level.words.map((w) => [w[0], cellsOf(w)]));
   const cells = [...new Set([...spots.values()].flat())];
+  // an update may put another board under the same number: a save with a word or a square this one lacks is not its own
+  const strange = (list, ok) => Array.isArray(list) && list.some((x) => !ok(x)); if (strange(saved.found, (w) => spots.has(w)) || strange(saved.open, (c) => cells.includes(c))) saved = {};
   const kept = (list, ok) => new Set(Array.isArray(list) ? list.filter(ok) : []);   // a save may be older than this level
   const found = kept(saved.found, (w) => spots.has(w)), bonus = kept(saved.bonus, isWord), open = kept(saved.open, (c) => cells.includes(c));
   for (const w of found) spots.get(w).forEach((c) => open.add(c));
