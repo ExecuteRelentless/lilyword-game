@@ -49,5 +49,6 @@ export async function sharePicture(blob, name, text) {
     await navigator.share({ files, text }).catch(() => {}); return true;
   } catch { return false; }
 }
+export const copyText = (t) => navigator.clipboard?.writeText(t).then(() => true, () => false) ?? false;
 // the store's own review sheet; it may well not show, and nobody is told
 export const askReview = () => { try { quiet(plugin('Review')?.request()); } catch { /* web */ } };

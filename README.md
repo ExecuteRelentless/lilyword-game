@@ -2,7 +2,7 @@
 
 A calm crossword you fill by swiping letters. No ads, no account, no tracking.
 
-My wife loves Wordscapes and hates the ads in it. So I made her a word game like it, without them.
+If you love Wordscapes but not the ads, play this instead.
 
 **[Play it free in your browser](https://games.aretebase.com/lilyword/play/)**. You get the first 20 levels and a new puzzle every day. The full game has 2,400 levels in 12 places, friend rooms for up to 4 players and seasonal events. It costs $2.99 once on [Google Play](https://play.google.com/store/apps/details?id=com.aretebase.wordjourney) and is on its way to the App Store. [More about it](https://games.aretebase.com/lilyword/).
 

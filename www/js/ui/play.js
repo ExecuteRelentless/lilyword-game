@@ -4,12 +4,13 @@ import { PLACES } from '../places.js';
 import { createGame } from '../game.js';
 import { addBonus, price, canUse, spend, earn, PER_HOUR } from '../economy.js';
 import { pieceSvg } from '../collection.js';
-import { haptic, askReview, sharePicture } from '../native.js';
+import { haptic, askReview, copyText, sharePicture } from '../native.js';
 import { played, reviewDue, noteAsk } from '../review.js';
 import { tick, aid, settle, createStuck } from '../pace.js';
-import { shareCard } from '../share.js';
+import { shareCard, shareLink } from '../share.js';
 import { drawCard } from './card.js';
 import { NAME, SITE, STORE } from '../config.js';
+import { WEB } from '../edition.js';
 import { wake, sfx } from '../audio.js';
 import { topSheet } from './sheet.js';
 import { modeOf, track, paced, dealt } from './modes.js';
@@ -192,8 +193,8 @@ function ended() {
 $('#share').onclick = async () => {
   const b = $('#share'), m = M, day = m.share; sfx.tap(); b.disabled = true;
   try {
-    const c = shareCard({ level: board, day, streak: day === app.P.lastDaily ? app.P.streak : 0, tools: G.hints, bonus: G.bonus.size, name: NAME, link: STORE.ios || STORE.android ? SITE : '' });
-    if (!await sharePicture(await drawCard(c, m.spot.scene), `${NAME.toLowerCase()}-${c.date.toLowerCase().replace(' ', '-')}.jpg`, c.text)) say('Sharing is not available on this device');
+    const c = shareCard({ level: board, day, streak: day === app.P.lastDaily ? app.P.streak : 0, tools: G.hints, bonus: G.bonus.size, name: NAME, link: STORE.ios || STORE.android ? shareLink(SITE, WEB) : '' });
+    if (!await sharePicture(await drawCard(c, m.spot.scene), `${NAME.toLowerCase()}-${c.date.toLowerCase().replace(' ', '-')}.jpg`, c.text)) say(await copyText(c.text) ? 'Result copied. Paste it to a friend' : 'Sharing is not available on this device');
   } catch { say('The picture could not be made. Try again'); } finally { b.disabled = false; }
 };
 $('#next').onclick = () => { sfx.tap(); if (M.next) begin(M.next); else if (M.after) M.after(); else goHome(); };
