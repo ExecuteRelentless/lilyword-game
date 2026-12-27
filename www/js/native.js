@@ -52,3 +52,15 @@ export async function sharePicture(blob, name, text) {
 export const copyText = (t) => navigator.clipboard?.writeText(t).then(() => true, () => false) ?? false;
 // the store's own review sheet; it may well not show, and nobody is told
 export const askReview = () => { try { quiet(plugin('Review')?.request()); } catch { /* web */ } };
+
+// ---- the weather: about where the phone is (null when the player says no), and one plain request
+export async function locate() {
+  try {
+    const own = plugin('Sky'); if (own) { const { lat, lon } = await own.here(); return { lat, lon }; }
+    return await new Promise((ok) => navigator.geolocation.getCurrentPosition(({ coords }) => ok({ lat: coords.latitude, lon: coords.longitude }), () => ok(null), { enableHighAccuracy: false, maximumAge: 36e5, timeout: 15e3 }));
+  } catch { return null; }
+}
+export async function httpGet(url, headers = {}) {
+  const own = plugin('CapacitorHttp'); if (own) return own.request({ url, method: 'GET', headers: { ...headers, 'User-Agent': 'Lilyword games.aretebase.com/lilyword' }, connectTimeout: 15e3, readTimeout: 15e3 });
+  const r = await fetch(url, { signal: AbortSignal.timeout(15e3) }); return { status: r.status, headers: Object.fromEntries(r.headers), data: r.ok ? await r.json() : null };   // extra headers are not welcome from a page
+}

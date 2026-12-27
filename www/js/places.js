@@ -1,5 +1,6 @@
 // The 12 places and 5 hours of the journey, and the 12 holiday scenes. Numbers are fractions of the painting (0 = top/left, 1 = bottom/right).
 //   shore  waterline height at 5 points from left to right (1.2 = no water)
+//   skyline  where the open sky ends, at the same 5 points; clouds and stars stay above it, and only on the bright parts
 //   water  [wave strength, glint, foliage sway, flowing sky]   sun [x, y, strength]   light = its colour
 //   bank   where the water ends again below, at the same 5 points (none = the water runs off the picture)
 //   lights how much small lights twinkle
@@ -17,22 +18,22 @@ export const HOURS = [
   { name: 'Morning', tint: [1.05, 1.05, 1.03], sat: 1.16 },
   { name: 'Golden hour', tint: [1.09, 1.0, .89], sat: 1.14 },
   { name: 'Dusk', tint: [.86, .76, .98], sat: 1.14 },
-  { name: 'Moonlight', tint: [.46, .60, .92], sat: .82 },
+  { name: 'Moonlight', tint: [.46, .60, .92], sat: .82, stars: 1 },
 ];
 
 export const PLACES = [
-  { id: '01-stillmere', name: 'Stillmere', sat: 1.12, shore: [.525, .512, .508, .512, .525], water: [1, .5, .5, 0], sun: [.62, .28, .22], light: rgb('#ffd9c4'), mist: [.50, .06, .8], mistColor: rgb('#e6e3ee'), air: air(MOTES, 34, '#ffe9d6', '#ffffff'), ink: '#2c4263', accent: '#4f7fc4', root: 0 },
-  { id: '02-lavender', name: 'Violet Hills', sat: 1.12, shore: [.85, .79, .74, .77, .84], water: [.8, .5, 0, 0], sun: [1.0, .30, .40], light: rgb('#ffd59a'), mist: [.44, .05, .7], mistColor: rgb('#ffe2bd'), air: air(MOTES, 44, '#ffe2a8', '#fff4d8'), ink: '#4c3568', accent: '#8a5cc0', root: 2 },
-  { id: '03-blossom', name: 'Petal River', sat: 1.06, shore: [.685, .61, .57, .58, .655], water: [.9, .45, 1, 0], sun: [.5, .30, .15], light: rgb('#fff0ea'), mist: [.50, .06, .6], mistColor: rgb('#fbeef0'), air: air(PETALS, 34, '#ffc3d6', '#fff0f4'), ink: '#7a2f4e', accent: '#e0719a', root: 5 },
-  { id: '04-lagoon', name: 'Glass Lagoon', shore: [.515, .50, .50, .50, .51], water: [1, 1, .8, 0], sun: [.7, .04, .20], light: rgb('#ffffff'), mist: [.48, .04, .3], mistColor: rgb('#eaf7fb'), air: air(MOTES, 22, '#ffffff', '#e2ffff'), ink: '#0d5566', accent: '#13a0b0', root: 7 },
-  { id: '05-amberwood', name: 'Amberwood', shore: [.725, .68, .65, .66, .69], water: [.8, .4, .8, 0], sun: [.62, .22, .42], light: rgb('#ffd38a'), mist: [.52, .08, .6], mistColor: rgb('#ffe0b0'), air: air(LEAVES, 26, '#e8792b', '#f2b63d'), ink: '#75330f', accent: '#d9691e', root: 9 },
-  { id: '06-veilfalls', name: 'Veil Falls', shore: [.765, .745, .695, .705, .71], water: [1.1, .5, .7, 0], sun: [.5, .0, .40], light: rgb('#e8ffe0'), mist: [.62, .09, .9], mistColor: rgb('#e4f3ea'), fall: [.45, .59, .34, .69], air: air(SPRAY, 70, '#ffffff', '#dff8ee'), ink: '#17503c', accent: '#2f9a6f', root: 4 },
-  { id: '07-redcanyon', name: 'Ember Canyon', shore: [.70, .665, .64, .57, .56], water: [.9, .5, 0, 0], sun: [.62, .33, .28], light: rgb('#ffb679'), mist: [.50, .05, .4], mistColor: rgb('#ffcfa8'), air: air(MOTES, 40, '#ffb36b', '#ffe0b8'), ink: '#7c2c14', accent: '#dc5a2c', root: 2 },
-  { id: '08-aurora', name: 'Aurora Fjord', night: true, shore: [.655, .655, .655, .655, .655], water: [.8, .35, 0, 1], sun: [.5, .2, 0], light: rgb('#a8ffdc'), mist: [.56, .05, .4], mistColor: rgb('#5fa89a'), air: air(SNOW, 60, '#ffffff', '#dcecff'), ink: '#1d3a5c', accent: '#2fb98f', root: 9 },
-  { id: '09-bamboo', name: 'Jade Hollow', shore: [.785, .74, .675, .72, .765], water: [.8, .35, 1, 0], sun: [.5, .25, .32], light: rgb('#f2ffd9'), mist: [.50, .12, .8], mistColor: rgb('#eaf3dc'), air: air(LEAVES, 14, '#8fae4b', '#c6d889'), ink: '#2f4a1f', accent: '#6d9a36', root: 7 },
-  { id: '10-whitecoast', name: 'Coral Coast', shore: [.60, .59, .565, .52, .52], water: [1.1, .7, .8, 0], sun: [.85, .47, .40], light: rgb('#ffc58f'), mist: [.54, .03, .3], mistColor: rgb('#ffd9c0'), air: air(PETALS, 14, '#ec4f8f', '#ff8fb8'), ink: '#7b2f47', accent: '#e8655a', root: 0 },
-  { id: '11-glowbay', name: 'Glow Bay', night: true, shore: [.75, .57, .545, .545, .54], water: [.8, .25, 0, .7], sun: [.5, .3, 0], light: rgb('#7fe9ff'), mist: [.55, .04, .3], mistColor: rgb('#2f6a8c'), air: air(FIREFLIES, 40, '#7df3ff', '#c4fff4'), ink: '#143a5e', accent: '#1fa3cf', root: 4 },
-  { id: '12-highmeadow', name: 'High Meadow', shore: [.745, .70, .69, .70, .73], water: [.4, .4, .5, 0], sun: [.85, .08, .25], light: rgb('#fff6da'), mist: [.44, .05, .4], mistColor: rgb('#eef4fb'), air: air(MOTES, 44, '#fff3b8', '#ffffff'), ink: '#2d4a68', accent: '#d9503f', root: 5 },
+  { id: '01-stillmere', name: 'Stillmere', sat: 1.12, shore: [.525, .512, .508, .512, .525], skyline: [.25, .30, .34, .33, .26], water: [1, .5, .5, 0], sun: [.62, .28, .22], light: rgb('#ffd9c4'), mist: [.50, .06, .8], mistColor: rgb('#e6e3ee'), air: air(MOTES, 34, '#ffe9d6', '#ffffff'), ink: '#2c4263', accent: '#4f7fc4', root: 0 },
+  { id: '02-lavender', name: 'Violet Hills', sat: 1.12, shore: [.85, .79, .74, .77, .84], skyline: [.39, .40, .40, .40, .38], water: [.8, .5, 0, 0], sun: [1.0, .30, .40], light: rgb('#ffd59a'), mist: [.44, .05, .7], mistColor: rgb('#ffe2bd'), air: air(MOTES, 44, '#ffe2a8', '#fff4d8'), ink: '#4c3568', accent: '#8a5cc0', root: 2 },
+  { id: '03-blossom', name: 'Petal River', sat: 1.06, shore: [.685, .61, .57, .58, .655], skyline: [.18, .20, .33, .29, .26], water: [.9, .45, 1, 0], sun: [.5, .30, .15], light: rgb('#fff0ea'), mist: [.50, .06, .6], mistColor: rgb('#fbeef0'), air: air(PETALS, 34, '#ffc3d6', '#fff0f4'), ink: '#7a2f4e', accent: '#e0719a', root: 5 },
+  { id: '04-lagoon', name: 'Glass Lagoon', shore: [.515, .50, .50, .50, .51], skyline: [.29, .38, .36, .30, .23], water: [1, 1, .8, 0], sun: [.7, .04, .20], light: rgb('#ffffff'), mist: [.48, .04, .3], mistColor: rgb('#eaf7fb'), air: air(MOTES, 22, '#ffffff', '#e2ffff'), ink: '#0d5566', accent: '#13a0b0', root: 7 },
+  { id: '05-amberwood', name: 'Amberwood', shore: [.725, .68, .65, .66, .69], skyline: [.36, .36, .37, .36, .36], water: [.8, .4, .8, 0], sun: [.62, .22, .42], light: rgb('#ffd38a'), mist: [.52, .08, .6], mistColor: rgb('#ffe0b0'), air: air(LEAVES, 26, '#e8792b', '#f2b63d'), ink: '#75330f', accent: '#d9691e', root: 9 },
+  { id: '06-veilfalls', name: 'Veil Falls', shore: [.765, .745, .695, .705, .71], skyline: [.05, .16, .20, .14, .05], water: [1.1, .5, .7, 0], sun: [.5, .0, .40], light: rgb('#e8ffe0'), mist: [.62, .09, .9], mistColor: rgb('#e4f3ea'), fall: [.45, .59, .34, .69], air: air(SPRAY, 70, '#ffffff', '#dff8ee'), ink: '#17503c', accent: '#2f9a6f', root: 4 },
+  { id: '07-redcanyon', name: 'Ember Canyon', shore: [.70, .665, .64, .57, .56], skyline: [.30, .32, .33, .32, .31], water: [.9, .5, 0, 0], sun: [.62, .33, .28], light: rgb('#ffb679'), mist: [.50, .05, .4], mistColor: rgb('#ffcfa8'), air: air(MOTES, 40, '#ffb36b', '#ffe0b8'), ink: '#7c2c14', accent: '#dc5a2c', root: 2 },
+  { id: '08-aurora', name: 'Aurora Fjord', night: true, shore: [.655, .655, .655, .655, .655], skyline: [.44, .50, .55, .50, .44], water: [.8, .35, 0, 1], sun: [.5, .2, 0], light: rgb('#a8ffdc'), mist: [.56, .05, .4], mistColor: rgb('#5fa89a'), air: air(SNOW, 60, '#ffffff', '#dcecff'), ink: '#1d3a5c', accent: '#2fb98f', root: 9 },
+  { id: '09-bamboo', name: 'Jade Hollow', shore: [.785, .74, .675, .72, .765], skyline: [0, .10, .30, .20, 0], water: [.8, .35, 1, 0], sun: [.5, .25, .32], light: rgb('#f2ffd9'), mist: [.50, .12, .8], mistColor: rgb('#eaf3dc'), air: air(LEAVES, 14, '#8fae4b', '#c6d889'), ink: '#2f4a1f', accent: '#6d9a36', root: 7 },
+  { id: '10-whitecoast', name: 'Coral Coast', shore: [.60, .59, .565, .52, .52], skyline: [.38, .39, .44, .47, .48], water: [1.1, .7, .8, 0], sun: [.85, .47, .40], light: rgb('#ffc58f'), mist: [.54, .03, .3], mistColor: rgb('#ffd9c0'), air: air(PETALS, 14, '#ec4f8f', '#ff8fb8'), ink: '#7b2f47', accent: '#e8655a', root: 0 },
+  { id: '11-glowbay', name: 'Glow Bay', night: true, shore: [.75, .57, .545, .545, .54], skyline: [.46, .48, .49, .49, .49], water: [.8, .25, 0, .7], sun: [.5, .3, 0], light: rgb('#7fe9ff'), mist: [.55, .04, .3], mistColor: rgb('#2f6a8c'), air: air(FIREFLIES, 40, '#7df3ff', '#c4fff4'), ink: '#143a5e', accent: '#1fa3cf', root: 4 },
+  { id: '12-highmeadow', name: 'High Meadow', shore: [.745, .70, .69, .70, .73], skyline: [.40, .37, .355, .38, .40], water: [.4, .4, .5, 0], sun: [.85, .08, .25], light: rgb('#fff6da'), mist: [.44, .05, .4], mistColor: rgb('#eef4fb'), air: air(MOTES, 44, '#fff3b8', '#ffffff'), ink: '#2d4a68', accent: '#d9503f', root: 5 },
 ].map(withArt);
 
 // holiday scenes keep the light they were painted in

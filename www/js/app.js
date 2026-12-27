@@ -6,6 +6,11 @@ import { load, newest, dayNumber } from './economy.js';
 import { createKnown } from './known.js';
 import { preferences } from './native.js';
 import { setKey } from './audio.js';
+import { createWeather } from './weather.js';
+import { hourAt, look, words } from './sky.js';
+import { HOURS } from './places.js';
+import { locate, httpGet } from './native.js';
+import { FORECAST } from './config.js';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -39,7 +44,20 @@ app.scene = createScene($('#scene'), { calm: calm() }); app.fx = createFx($('#ri
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 // the colours, the key of the word sounds and the painting all follow the place
-export function dress({ scene, hour }, opts) {
+// the sky outside, when the player asked for it. ?sky=rain chooses it for tests
+const FAKE = local && new URLSearchParams(location.search).get('sky'), DAY_ = { cloud: .3, rain: 0, snow: 0, fog: 0, wind: .3, storm: 0 },
+  MADE = { clear: { cloud: 0 }, cloudy: { cloud: 1 }, drizzle: { cloud: .8, rain: .35 }, rain: { cloud: 1, rain: 1 }, snow: { cloud: .9, snow: .8 }, fog: { cloud: .9, fog: 1 }, storm: { cloud: 1, rain: 1, wind: 1, storm: 1 } };
+const weather = createWeather({ store: createStorage(web, null), locate, get: httpGet, now: () => now().getTime() });
+export const outside = () => { if (!app.P.set.sky) return null; const s = FAKE ? { ...DAY_, ...MADE[FAKE] } : FORECAST ? weather.sample() : null; return { hour: HOURS[hourAt(now(), FORECAST && !FAKE ? weather.sun() : null)], sample: s, words: words(s) }; };
+export const askWeather = () => (app.P.set.sky && FORECAST && !FAKE ? weather.refresh() : Promise.resolve(false));
+// the switch: off forgets the forecast; on says so when only the clock can be followed
+export async function followSky(on) {
+  app.P.set.sky = on; if (!app.P.told.includes('sky')) app.P.told.push('sky'); save(); if (!on) return weather.forget();
+  if (FORECAST && !FAKE && !await weather.refresh() && app.P.set.sky) say('The sky follows your clock. Weather needs your location and the internet', 4200);
+}
+// sky = how much of the weather shows: all of it on the first screen, less behind a board, none in a room
+export function dress({ scene, hour }, { sky = .6, ...opts } = {}) {
+  app.scene?.sky(look(outside()?.sample, { strength: sky, calm: calm() }), opts.instant ? 0 : 4000);
   const s = document.documentElement.style; s.setProperty('--ink', scene.ink); s.setProperty('--accent', scene.accent); setKey(scene.root);
   app.scene?.glow(rgb(scene.accent)); return app.scene?.show(scene, hour, opts);
 }

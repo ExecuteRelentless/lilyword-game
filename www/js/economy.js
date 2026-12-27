@@ -9,7 +9,7 @@ export const fresh = () => ({
   dailies: {}, lastDaily: -1, streak: 0, best: 0, gift: { day: -1, run: 0 }, goals: { day: -1, list: [] },
   review: { ms: 0, at: 0, asks: [] }, run: { day: -1, step: 0, strikes: 0, over: false, board: null }, months: {}, weekend: { wk: -1, n: 0, best: [] },
   events: {}, pieces: {}, avatar: '', name: -1, hide: [], told: [], pace: { step: 0, hot: 0, key: '', lane: 0, ms: 0, tools: 0, at: 0 },
-  set: { sound: true, haptics: true, calm: false, defs: true, pace: true, help: true },
+  set: { sound: true, haptics: true, calm: false, defs: true, pace: true, help: true, sky: false },
 });
 
 // ---------- the save: every field is checked on its own, anything else is dropped
@@ -31,7 +31,7 @@ const SAVE = shape({
   weekend: shape({ wk: day, n: int(), best: list(whole, 3) }), events: map(/^[a-z]+-\d+$/, shape({ n: int(), claimed: list(whole, 12), board, started: day }), { n: 0, claimed: [], board: null, started: -1 }),
   pieces: map(/^[a-z]+(-\d+)+$/, int()), avatar: text(/^[a-z]+(-\d+)+$/), name: int(-1, 31), hide: list((s) => typeof s === 'string' && s.length < 24, 20), told: list((s) => typeof s === 'string' && s.length < 24, 20),
   pace: shape({ step: int(-2, 2), hot: int(0, 1), key: text(/^[a-z]\d{1,9}$/), lane: int(-2, 2), ms: int(), tools: int(), at: int(0, 4e12) }),
-  set: shape({ sound: bool, haptics: bool, calm: bool, defs: bool, pace: bool, help: bool }),
+  set: shape({ sound: bool, haptics: bool, calm: bool, defs: bool, pace: bool, help: bool, sky: bool }),
 });
 export function load(raw) { let p; try { p = JSON.parse(raw); } catch { /* unreadable: start fresh */ } return SAVE(p, fresh()); }
 

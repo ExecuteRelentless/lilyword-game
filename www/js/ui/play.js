@@ -65,8 +65,8 @@ export async function begin(c, { fromHome = false } = {}) {
   $('#where b').textContent = M.title ?? spot.scene.name; subtitle(); $('#game').classList.toggle('bare', !!M.bare); $('#game').classList.toggle('roomy', !!M.room); $('#reacts').hidden = true; app.strip?.();
   $('#home').classList.add('off'); $('#game').hidden = false; void $('#game').offsetWidth; $('#game').classList.remove('off'); setTimeout(() => { if (app.mode === 'game') $('#home').hidden = true; }, 340);
   $('#board').style.opacity = 0; wheelEl.style.opacity = 0; purse(); layout();
-  const newPlace = !fromHome && (!before || before.scene !== spot.scene), newHour = !fromHome && M.travels && (newPlace || before.hour !== spot.hour);
-  const shown = dress(spot); $('#game').classList.toggle('arriving', newHour);
+  const newPlace = !fromHome && (!before || before.scene !== spot.scene), newHour = !fromHome && M.travels && (newPlace || before.h !== spot.h);
+  const shown = dress(spot, { sky: M.sky }); $('#game').classList.toggle('arriving', newHour);
   if (newHour) { titleCard(spot.scene.name, spot.hour.name); if (newPlace) sfx.arrive(); await wait(newPlace ? 1900 : 1100); }
   else if (fromHome) await Promise.race([shown, wait(320)]);
   if (my !== run) return;

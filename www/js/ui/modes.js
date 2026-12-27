@@ -7,11 +7,12 @@ import { markCells } from '../game.js';
 import { advance, recordOf, progressOf, tell, nightRun, runWin, runMiss, RUN, HUNT } from '../events.js';
 import { eventsOn } from '../calendar.js';
 import { lane } from '../pace.js';
+import { leaning } from '../sky.js';
 import { WEB, shut } from '../edition.js';
 
-const at = (place, hour) => ({ place, scene: PLACES[place], hour: HOURS[hour], h: hour });
-const journeySpot = (i) => { const w = where(Math.min(i, LEVELS - 1)); return { ...at(w.place, w.hour), step: w.step }; };
-const openSpot = (n) => ({ ...at((Math.floor(n / PER_HOUR) * 7) % 12, Math.floor(n / PER_HOUR) % 5), step: n % PER_HOUR });
+const at = (place, hour, step = 0) => ({ place, scene: PLACES[place], hour: leaning(HOURS, hour, step), h: hour });
+const journeySpot = (i) => { const w = where(Math.min(i, LEVELS - 1)); return { ...at(w.place, w.hour, w.step), step: w.step }; };
+const openSpot = (n) => ({ ...at((Math.floor(n / PER_HOUR) * 7) % 12, Math.floor(n / PER_HOUR) % 5, n % PER_HOUR), step: n % PER_HOUR });
 
 // while the Glass hunt is on, every new journey board carries 3 glass tiles
 const hunting = () => { if (WEB) return false; const e = eventsOn(now()).find((x) => x.kind === 'hunt'); return e && progressOf(app.P, e).claimed.length < HUNT.length; };
@@ -44,7 +45,7 @@ const KIND = {
     miss: () => runMiss(P, c.day), left: 3 - r.strikes, win: () => ({ ink: runWin(P, c.day, c.step) }), line: `Night run, board ${c.step + 1} of 5`, ten: ['n', c.step, 5], next: c.step < 4 ? { ...c, step: c.step + 1 } : null,
   }; },
   room: (c, P) => { const s = [...c.level.letters].reduce((n, ch) => n * 31 + ch.charCodeAt(0) >>> 0, 7); return {
-    spot: at(s % 12, (s >>> 4) % 5), title: app.room.state.mode === 'race' ? 'Race' : 'Together', counts: true, keep: () => {}, win: () => ({ ink: earn(P, { ink: 10 }) }), next: null, ...app.board(),
+    sky: 0, spot: at(s % 12, (s >>> 4) % 5), title: app.room.state.mode === 'race' ? 'Race' : 'Together', counts: true, keep: () => {}, win: () => ({ ink: earn(P, { ink: 10 }) }), next: null, ...app.board(),
   }; },
 };
 export const modeOf = (c) => KIND[c.kind](c, app.P);
