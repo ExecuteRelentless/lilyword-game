@@ -1,7 +1,7 @@
-@font-face { font-family: Overlock; src: url(../fonts/overlock.woff2) format('woff2'); font-weight: 400 700; font-display: block; } /* the bold cut, for every display weight */
+@font-face { font-family: LibreCaslon; src: url(../fonts/caslon.woff2) format('woff2'); font-weight: 400 700; font-display: block; } /* weight 600, for every display weight */
 @font-face { font-family: Cabin; src: url(../fonts/cabin.woff2) format('woff2'); font-weight: 400 700; font-display: block; }
 :root {
-  --display: Overlock, 'Trebuchet MS', sans-serif; --body: Cabin, system-ui, sans-serif;
+  --display: LibreCaslon, Georgia, serif; --body: Cabin, system-ui, sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1); --ease-sheet: cubic-bezier(.32, .72, 0, 1);
   --sheet: #0b0f16; --surface: #121822; --raised: #1a2230; --line: rgb(238 240 243 / .08); --line-2: rgb(238 240 243 / .24);
   --text: #eef0f3; --text-2: #a6adba; --text-3: #7c8596;
