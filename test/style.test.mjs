@@ -28,3 +28,11 @@ test('copy is plain: no long dashes, no exclamation marks', () => {
   assert.doesNotMatch(html, /—|–|!/);
   for (const [f, s] of js) for (const m of s.replace(/\/\/.*$/gm, '').matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) if (/[a-z] [a-z]/i.test(m[1]) && !/[{}<>=]/.test(m[1])) assert.doesNotMatch(m[1], /[—–]|\w!/, `${f}: ${m[1]}`);
 });
+test('the faces are Overlock and Cabin, named once, and ship with their licences', () => {
+  const faces = [...css.matchAll(/@font-face\s*{[^}]*}/g)].map((m) => m[0]);
+  assert.deepEqual(faces.map((f) => f.match(/font-family:\s*([^;]+)/)[1]).sort(), ['Cabin', 'Overlock']);
+  assert.deepEqual(readdirSync(new URL('fonts/', www)).sort(), ['OFL-Cabin.txt', 'OFL-Overlock.txt', 'cabin.woff2', 'overlock.woff2']);
+  const rest = css.replace(/@font-face\s*{[^}]*}/g, '').replace(/--(display|body):[^;]+;/g, '');
+  for (const s of [rest, ...js.map((f) => f[1].replace(/Typefaces:[^<']*/g, ''))]) assert.doesNotMatch(s, /Overlock|Cabin|Fraunces|Figtree|Georgia/);
+  for (const [, s] of js) assert.doesNotMatch(s, /Fraunces|Figtree/);
+});

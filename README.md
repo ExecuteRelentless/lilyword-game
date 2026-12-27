@@ -53,6 +53,6 @@ The code is under the [GNU GPL, version 3](LICENSE). You can use it, change it a
 
 The paintings, the icon, the levels and the name Lilyword are not covered by it. See [ART-LICENSE.md](ART-LICENSE.md). If you publish your own version, use your own name and pictures.
 
-Other people's work in here, each with its licence beside it: the SCOWL word list, WordNet 3.1, the Fraunces and Figtree typefaces, and noble cryptography.
+Other people's work in here, each with its licence beside it: the SCOWL word list, WordNet 3.1, the Overlock and Cabin typefaces, and noble cryptography.
 
 Wordscapes belongs to PeopleFun, which has no part in this game.

@@ -11,6 +11,6 @@ export async function drawCard({ name, date, lines, cells, cols, rows }, scene) 
   for (const [x, y] of cells) { g.beginPath(); g.roundRect(x0 + x * s + gap / 2, y0 + y * s + gap / 2, s - gap, s - gap, s * .14); g.fill(); }
   g.shadowColor = 'transparent'; g.textBaseline = 'alphabetic'; let y = H - text + 40;
   const line = (t, size, weight, alpha, face = font) => { g.globalAlpha = alpha; g.font = `${weight} ${size}px ${face}`; g.fillText(t, PAD, y); };
-  line(date, 40, 400, .84); y += 92; line(name, 80, 500, 1, 'Fraunces, serif'); y += 72; for (const l of lines) { line(l, 36, 400, .92); y += 48; }
+  line(date, 40, 400, .84); y += 92; line(name, 80, 500, 1, color('--display')); y += 72; for (const l of lines) { line(l, 36, 400, .92); y += 48; }
   return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('no picture'))), 'image/jpeg', .9));
 }
