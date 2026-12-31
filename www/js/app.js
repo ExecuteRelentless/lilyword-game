@@ -27,7 +27,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 export const app = { P: load(store.getItem(KEY)), mode: 'home' };          // mode: home or game
 export const save = () => { app.P.rev++; store.setItem(KEY, JSON.stringify(app.P)); };
 // words the player has found, counted when a level is won or left
-export const openKnown = (list) => { app.known = createKnown(list, store.getItem(KNOWN)); };
+export const openKnown = (list, first) => { app.known = createKnown(list, store.getItem(KNOWN), first); };
 export const learn = (words) => { if (app.known.add(words)) store.setItem(KNOWN, app.known.text()); };
 export const forgetKnown = (list) => { store.setItem(KNOWN, ''); openKnown(list); };
 export const calm = () => app.P.set.calm || reduced.matches;

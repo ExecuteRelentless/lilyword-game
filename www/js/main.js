@@ -15,8 +15,10 @@ import { joinRoom } from './ui/friends.js';
 
 app.levels = createLevels((f) => fetch('data/' + f).then((r) => r.json()));
 app.defs = createDefs(() => fetch('data/defs.json').then((r) => r.json()));
-const [list] = await Promise.all([fetch('data/words.txt').then((r) => r.text()).then((t) => t.trim().split('\n')), document.fonts.ready]);
-app.words = new Set(list); openKnown(list);
+// more.txt = words that count but never stand on a board. They come last: the known words are kept by line
+const wordsIn = (f) => fetch('data/' + f).then((r) => r.text()).then((t) => t.trim().split('\n'));
+const [list, more] = await Promise.all([wordsIn('words.txt'), wordsIn('more.txt'), document.fonts.ready]);
+const every = [...list, ...more]; app.words = new Set(every); openKnown(every, list.length);
 
 setReset(home);
 onBack(() => { if (topSheet()) closeSheet(); else if (app.mode === 'game') mayLeave() && home(); else exitApp(); });

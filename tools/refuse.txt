@@ -1,0 +1,20 @@
+# Words that never count when a player swipes them, not even as a bonus. Everything else on blocklist.txt only stays off the boards.
+# Slurs, crude and sexual words, abbreviations and numerals that word lists carry. Whitespace-separated, # comments.
+bitch bitches bitchy bastard cunt dick dicks dickey dyke dykes fag fags fagot faggot faggots gook gooks gyp gypped honky jap japs kike kikes nazi nazis
+negro negroes nigga nigger niggers paki retard retards spaz squaw tranny twat wetback wop wops wog wogs chink chinks coon coons darkie darky dago dagos
+yid yids homo homos lesbo lezzie midget midgets cripple crippled spic spick spics wanker tosser prick pricks slut sluts slutty whore whores whoring
+hooker hookers skank mulatto gimp gimps
+shat shite shites ass asses arse arses asshole goddamn shit shits shitted shitty crap crapper crappy craps piss pissed pissy fuck fucks fucked fucker bugger buggers
+buggery bollocks turd turds boogers
+anal anus anuses bonk boob boobs booby dildo dildos erotic erotica fetish fondle genital genitals horny kinky kink orgasm orgasms orgy orgies penis
+penises penile phallic porn porno pornos pubic pubes rape raped rapes raping rapist rapists rectum scrotum semen sex sexes sexed sexing sexier sexiest
+sexless sexy sexual slutty smut smuts smutty stripper testes testis thong thongs tit tits titty vagina vaginae vaginal vaginas vulva vulvas pimp
+pimped pimps molest molests incest hooters pecker peckers shag shags shagged screwed condom condoms douche douched pussy cock cocks nads gonad gonads
+cum cums spunk muff ho hoes lsd meth kkk hitler gestapo
+# found while reading more.txt
+kaffir kaffirs kafir kafirs jew jews jewed sodom sodoms skag skags blowie blowies nonce nonces nookie nookies bimbo bimbos bimboes sambo sambos golliwog
+whoreson abo abos boong boongs gringo gringos hebe hebes shiksa shiksas goyim nance nancy poof poofs poofter ponce ponces slag slags slapper hussy minger jizz jism
+# brands, abbreviations, numerals and word parts
+xerox kleenex google lego legos nike adidas pepsi ikea tesla tylenol advil prozac viagra botox velcro lycra teflon rolex oreo oreos skype yahoo kodak
+sony nokia honda toyota hiv covid
+non hes sic etc inc ltd vii iii viii xii xiv xvi ids

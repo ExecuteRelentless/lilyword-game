@@ -47,6 +47,8 @@ h1 { font-size: clamp(40px, 12vw, 64px); line-height: 1; letter-spacing: -.02em;
 #home-event { min-height: 48px; } #home-event::after { content: ''; display: block; height: 1px; background: rgb(255 250 241 / .4); }
 #home-place { font: 400 28px/32px var(--display); } #home-level { margin: 4px 0 16px; }
 #ask-sky { margin-top: 16px; max-width: 40ch; } #ask-sky p { font-size: 14px; line-height: 20px; } #ask-sky button { color: var(--light); font-weight: 500; margin-right: 24px; }
+/* a phone held sideways in a browser: the question stands beside the level, or it would push the menu off the screen */
+@media (max-height: 480px) and (min-width: 600px) { #ask-sky { position: absolute; right: calc(var(--r) + 24px); bottom: calc(var(--b) + 72px); margin: 0; max-width: 34ch; } #ask-sky button:last-child { margin-right: 0; } }
 #links { display: flex; justify-content: space-between; border-top: 1px solid rgb(255 250 241 / .24); } #links button { min-height: 56px; min-width: 44px; text-align: center; } #links button:first-child { text-align: start; } #links button:last-child { text-align: end; }
 @media (min-width: 600px) { #links { justify-content: flex-start; gap: 48px; } }
 @media (max-width: 359px) { #links { font-size: 14px; } }

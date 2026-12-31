@@ -1,7 +1,8 @@
 // Which words of the dictionary the player has ever found: one bit a word, kept as text beside the save.
-export function createKnown(list, text) {
+// `first` = how many words the list had before more were added at its end: a text from then still counts.
+export function createKnown(list, text, first = list.length) {
   const at = new Map(list.map((w, i) => [w, i])), head = `1:${list.length}:`; let bits = new Uint8Array(Math.ceil(list.length / 8)), size = 0;
-  try { if (text?.startsWith(head)) { const raw = atob(text.slice(head.length)); if (raw.length === bits.length) bits = Uint8Array.from(raw, (c) => c.charCodeAt(0)); } } catch { /* not ours: start again */ }
+  try { for (const n of new Set([list.length, first])) { const was = `1:${n}:`; if (!text?.startsWith(was)) continue; const raw = atob(text.slice(was.length)); if (raw.length === Math.ceil(n / 8)) bits.set(Uint8Array.from(raw, (c) => c.charCodeAt(0))); } } catch { /* not ours: start again */ }
   for (let b of bits) for (; b; b &= b - 1) size++;
   return {
     get size() { return size; },
