@@ -4,7 +4,7 @@ A calm crossword you fill by swiping letters. No ads, no account, no tracking.
 
 If you love Wordscapes but not the ads, play this instead.
 
-**[Play it free in your browser](https://games.aretebase.com/lilyword/play/)**. You get the first 20 levels, a new puzzle every day and rooms for up to 4 friends on those levels. The full game has 2,400 levels in 12 places and seasonal events, and its rooms play every kind of board. It costs $2.99 once on [Google Play](https://play.google.com/store/apps/details?id=com.aretebase.wordjourney) and is on its way to the App Store. [More about it](https://games.aretebase.com/lilyword/).
+**[Play it free in your browser](https://games.aretebase.com/lilyword/play/)**. You get the first 20 levels, a new puzzle every day and rooms for up to 4 friends on those levels. The full game has 2,400 levels in 12 places and seasonal events, and its rooms play every kind of board. It costs $2.99 once on [Google Play](https://play.google.com/store/apps/details?id=com.aretebase.wordjourney) and on the [App Store](https://apps.apple.com/app/id6851385344). [More about it](https://games.aretebase.com/lilyword/).
 
 ![A Lilyword board on a mountain lake](docs/board.webp)
 
